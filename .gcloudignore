@@ -1,0 +1,18 @@
+# Git files
+.git
+.gitignore
+
+# Node.js dependencies
+node_modules/
+
+# Development files
+*.log
+npm-debug.log*
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
