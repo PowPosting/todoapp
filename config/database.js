@@ -1,4 +1,4 @@
 module.exports = {
-    remoteUrl : 'mongodb://node:nodeuser@mongo.onmodulus.net:27017/uwO3mypu',
-    localUrl: 'mongodb://localhost/meanstacktutorials'
+    remoteUrl : 'mongodb+srv://divadb:divadbuser@divadb.kzthfni.mongodb.net/?retryWrites=true&w=majority&appName=divadb',
+   // localUrl: 'mongodb://localhost/meanstacktutorials'
 };

@@ -9,8 +9,12 @@ angular.module('todoController', [])
 		// when landing on the page, get all todos and show them
 		// use the service to get all the todos
 		Todos.get()
-			.success(function(data) {
-				$scope.todos = data;
+			.then(function(response) {
+				$scope.todos = response.data;
+				$scope.loading = false;
+			})
+			.catch(function(error) {
+				console.error('Error getting todos:', error);
 				$scope.loading = false;
 			});
 
@@ -27,10 +31,14 @@ angular.module('todoController', [])
 				Todos.create($scope.formData)
 
 					// if successful creation, call our get function to get all the new todos
-					.success(function(data) {
+					.then(function(response) {
 						$scope.loading = false;
 						$scope.formData = {}; // clear the form so our user is ready to enter another
-						$scope.todos = data; // assign our new list of todos
+						$scope.todos = response.data; // assign our new list of todos
+					})
+					.catch(function(error) {
+						console.error('Error creating todo:', error);
+						$scope.loading = false;
 					});
 			}
 		};
@@ -42,9 +50,13 @@ angular.module('todoController', [])
 
 			Todos.delete(id)
 				// if successful creation, call our get function to get all the new todos
-				.success(function(data) {
+				.then(function(response) {
 					$scope.loading = false;
-					$scope.todos = data; // assign our new list of todos
+					$scope.todos = response.data; // assign our new list of todos
+				})
+				.catch(function(error) {
+					console.error('Error deleting todo:', error);
+					$scope.loading = false;
 				});
 		};
 	}]);
